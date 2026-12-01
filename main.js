@@ -51,3 +51,19 @@
     full.onload=()=>{if(img.alt===i.alt)img.src=full.src};full.src=i.dataset.full});
   l.onclick=()=>l.hidden=true;addEventListener('keydown',e=>{if(e.key==='Escape')l.hidden=true});
 })();
+
+/* agendamento pelo WhatsApp */
+(()=>{
+  const f=document.getElementById('agenda');if(!f)return;
+  const d=f.data,pad=n=>String(n).padStart(2,'0'),t=new Date();
+  d.min=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const nome=f.nome.value.trim(),proc=f.proc.value,data=f.data.value,hora=f.hora.value,ok=nome&&proc&&data&&hora;
+    f.querySelector('.erro').hidden=!!ok;if(!ok)return;
+    const [y,m,dd]=data.split('-'),dt=new Date(y,m-1,dd),dia=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][dt.getDay()];
+    const msg='Olá, Geovanna! Vim pelo seu link e gostaria de agendar um horário.\n\n*Nome:* '+nome+'\n*Procedimento:* '+proc+'\n*Data:* '+dd+'/'+m+'/'+y+' ('+dia+')\n*Hora:* '+hora+'\n\nPode confirmar para mim?';
+    const url='https://wa.me/5564993153263?text='+encodeURIComponent(msg);
+    const win=window.open(url,'_blank');if(win)win.opener=null;else location.href=url;
+  };
+})();
